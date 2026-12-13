@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { track } from '../lib/analytics';
 import { Building2, Sparkles, CheckCircle2, ShieldCheck, ArrowRight, HeartHandshake, Mail, Phone } from 'lucide-react';
 import { BusinessQuoteForm } from '../types';
 
@@ -30,6 +31,7 @@ export const BusinessPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    track('generate_lead', { form_name: 'business_bulk_order' });
     setSubmitted(true);
   };
 
@@ -123,58 +125,63 @@ export const BusinessPage: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-1">Company / Organization</label>
+                    <label htmlFor="business-field-1" className="block text-xs font-bold text-stone-700 mb-1">Company / Organization</label>
                     <input
+                    id="business-field-1"
                       type="text"
                       required
                       placeholder="e.g. Apex Civil QLD"
                       value={formData.companyName}
                       onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-1">Contact Name</label>
+                    <label htmlFor="business-field-2" className="block text-xs font-bold text-stone-700 mb-1">Contact Name</label>
                     <input
+                    id="business-field-2"
                       type="text"
                       required
                       placeholder="e.g. Mark Roberts"
                       value={formData.contactName}
                       onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-1">Work Email</label>
+                    <label htmlFor="business-field-3" className="block text-xs font-bold text-stone-700 mb-1">Work Email</label>
                     <input
+                    id="business-field-3"
                       type="email"
                       required
                       placeholder="mark@apexcivil.com.au"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-1">Phone Number</label>
+                    <label htmlFor="business-field-4" className="block text-xs font-bold text-stone-700 mb-1">Phone Number</label>
                     <input
+                    id="business-field-4"
                       type="tel"
                       required
                       placeholder="0400 123 456"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                 </div>
 
                 {/* Product Type */}
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">Workwear Style</label>
+                  <label htmlFor="business-field-5" className="block text-xs font-bold text-stone-700 mb-1">Workwear Style</label>
                   <select
+                    id="business-field-5"
                     value={formData.productType}
                     onChange={(e) => setFormData({ ...formData, productType: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg bg-white focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:border-amber-500"
                   >
                     <option value="The Outbacker Hi-Vis Day/Night">The Outbacker AS/NZS Class D/N Hi-Vis Shirt ($94.95 base)</option>
                     <option value="The Sundowner Full-Button">The Sundowner Full-Button Cotton Drill ($89.95 base)</option>
@@ -224,12 +231,13 @@ export const BusinessPage: React.FC = () => {
 
                 {/* Notes */}
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">Project Details or Deadlines</label>
+                  <label htmlFor="business-field-6" className="block text-xs font-bold text-stone-700 mb-1">Project Details or Deadlines</label>
                   <textarea
+                    id="business-field-6"
                     rows={2}
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                   />
                 </div>
 

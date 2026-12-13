@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { track } from '../lib/analytics';
 import { Mail, Phone, MapPin, Clock, HeartHandshake, CheckCircle2, Send, AlertTriangle } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
@@ -14,6 +15,7 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    track('generate_lead', { form_name: 'contact', enquiry_topic: formData.category });
     setSubmitted(true);
   };
 
@@ -93,46 +95,50 @@ export const ContactPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">Your Name</label>
+                  <label htmlFor="contact-field-1" className="block text-xs font-bold text-stone-700 mb-1">Your Name</label>
                   <input
+                    id="contact-field-1"
                     type="text"
                     required
                     placeholder="e.g. Mitch Taylor"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">Email Address</label>
+                  <label htmlFor="contact-field-2" className="block text-xs font-bold text-stone-700 mb-1">Email Address</label>
                   <input
+                    id="contact-field-2"
                     type="email"
                     required
                     placeholder="mitch@tradie.com.au"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">Phone (Optional)</label>
+                  <label htmlFor="contact-field-3" className="block text-xs font-bold text-stone-700 mb-1">Phone (Optional)</label>
                   <input
+                    id="contact-field-3"
                     type="tel"
                     placeholder="0400 000 000"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">Inquiry Topic</label>
+                  <label htmlFor="contact-field-4" className="block text-xs font-bold text-stone-700 mb-1">Inquiry Topic</label>
                   <select
+                    id="contact-field-4"
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg bg-white focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:border-amber-500"
                   >
                     <option value="sizing">Sizing & Fit Advice</option>
                     <option value="order">Order Tracking & Returns</option>
@@ -144,14 +150,15 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Your Message</label>
+                <label htmlFor="contact-field-5" className="block text-xs font-bold text-stone-700 mb-1">Your Message</label>
                 <textarea
+                    id="contact-field-5"
                   rows={4}
                   required
                   placeholder="How can we help you out?"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                 />
               </div>
 
