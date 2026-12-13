@@ -15,11 +15,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onAddToCart,
   onOpenSizeGuide,
 }) => {
-  if (!product) return null;
-
-  const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || 'M');
+  const [selectedSize, setSelectedSize] = useState<string>(product?.sizes[0] || 'M');
   const [quantity, setQuantity] = useState<number>(1);
   const [addedToast, setAddedToast] = useState(false);
+
+  React.useEffect(() => {
+    if (!product) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [product, onClose]);
+
+  if (!product) return null;
 
   const handleAdd = () => {
     onAddToCart(product, selectedSize, quantity);
@@ -31,7 +38,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
+    <div className="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-label={product.name}>
       <div className="fixed inset-0 bg-stone-900/70 backdrop-blur-xs transition-opacity" onClick={onClose} />
 
       <div className="flex min-h-full items-center justify-center p-3 sm:p-4 md:p-6">

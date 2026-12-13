@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ShoppingBag, Search, Menu, X, Phone, HeartHandshake } from 'lucide-react';
+import { track } from '../lib/analytics';
 
 interface HeaderProps {
   activeTab: string;
@@ -22,7 +23,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'home', label: 'Home' },
     { id: 'shop', label: 'Shop Workwear' },
     { id: 'hub', label: 'Apprentice Hub' },
-    { id: 'impact', label: 'Our Story & Impact' },
+    { id: 'impact', label: 'About Us & Impact' },
     { id: 'help', label: 'Product Help' },
     { id: 'business', label: 'For Businesses' },
     { id: 'contact', label: 'Contact' },
@@ -39,17 +40,19 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Top TIACS Mental Health Crisis / Support Bar (Direct, clearly separated) */}
       <div className="bg-amber-400 text-stone-950 px-4 py-2 text-xs md:text-sm font-medium border-b border-amber-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="font-bold tracking-wide uppercase px-2 py-0.5 bg-stone-950 text-white rounded text-[11px]">
+          <div className="flex items-center gap-2 min-w-0 max-w-full">
+            <span className="shrink-0 font-bold tracking-wide uppercase px-2 py-0.5 bg-stone-950 text-white rounded text-[11px]">
               TIACS Support
             </span>
-            <span className="truncate">
+            <span className="truncate hidden sm:inline">
               Need a chat? Free & confidential mental health counselling for tradies, truckies & families.
             </span>
+            <span className="sm:hidden">Free, confidential counselling for tradies</span>
           </div>
           <div className="flex items-center gap-4 shrink-0">
             <a
               href="tel:0488846988"
+              onClick={() => track('tiacs_call_click', { link_location: 'header_bar' })}
               className="inline-flex items-center gap-1.5 font-bold hover:underline bg-white/80 hover:bg-white text-stone-900 px-2.5 py-0.5 rounded transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-stone-900" />
@@ -92,6 +95,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={link.id}
                 onClick={() => handleNavClick(link.id)}
+                aria-current={activeTab === link.id ? 'page' : undefined}
                 className={`whitespace-nowrap transition-colors py-1 relative ${
                   activeTab === link.id
                     ? 'text-stone-950 font-bold'
@@ -118,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={onOpenCart}
-              aria-label="Shopping Cart"
+              aria-label={`Shopping cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`}
               className="relative p-2 text-stone-700 hover:text-stone-950 hover:bg-stone-100 rounded-lg transition-colors flex items-center gap-1.5"
             >
               <ShoppingBag className="w-5 h-5" />
@@ -141,6 +145,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 text-stone-600 hover:text-stone-900 rounded-lg"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>

@@ -16,23 +16,31 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onOrderSuccess,
 }) => {
   const [formData, setFormData] = useState<CheckoutForm>({
-    firstName: 'Jack',
-    lastName: 'Mitchell',
-    email: 'jack.m@aussietradie.com.au',
-    phone: '0412 345 678',
-    company: 'Apex Electrical QLD',
-    address: '42 Industrial Avenue',
-    suburb: 'Morningside',
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    company: '',
+    address: '',
+    suburb: '',
     state: 'QLD',
-    postcode: '4170',
+    postcode: '',
     shippingMethod: 'standard',
     paymentMethod: 'card',
-    notes: 'Please leave near front workshop roller door if unattended.',
+    notes: '',
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderComplete, setOrderComplete] = useState(false);
   const [orderNumber, setOrderNumber] = useState('');
+
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -60,7 +68,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
+    <div className="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Checkout">
       <div className="fixed inset-0 bg-stone-900/70 backdrop-blur-xs transition-opacity" onClick={onClose} />
 
       <div className="flex min-h-full items-center justify-center p-4">
@@ -155,54 +163,59 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">First Name</label>
+                    <label htmlFor="checkout-field-1" className="block text-xs font-semibold text-stone-700 mb-1">First Name</label>
                     <input
+                    id="checkout-field-1"
                       type="text"
                       required
                       value={formData.firstName}
                       onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Last Name</label>
+                    <label htmlFor="checkout-field-2" className="block text-xs font-semibold text-stone-700 mb-1">Last Name</label>
                     <input
+                    id="checkout-field-2"
                       type="text"
                       required
                       value={formData.lastName}
                       onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Email (for tracking)</label>
+                    <label htmlFor="checkout-field-3" className="block text-xs font-semibold text-stone-700 mb-1">Email (for tracking)</label>
                     <input
+                    id="checkout-field-3"
                       type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Mobile (AU)</label>
+                    <label htmlFor="checkout-field-4" className="block text-xs font-semibold text-stone-700 mb-1">Mobile (AU)</label>
                     <input
+                    id="checkout-field-4"
                       type="tel"
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
+                    <label htmlFor="checkout-field-5" className="block text-xs font-semibold text-stone-700 mb-1">
                       Business / Trade Name <span className="text-stone-400 font-normal">(Optional)</span>
                     </label>
                     <input
+                    id="checkout-field-5"
                       type="text"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                       placeholder="e.g. Apex Electrical or Self-Employed Chippie"
                     />
                   </div>
@@ -216,32 +229,35 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="sm:col-span-3">
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Street Address</label>
+                    <label htmlFor="checkout-field-6" className="block text-xs font-semibold text-stone-700 mb-1">Street Address</label>
                     <input
+                    id="checkout-field-6"
                       type="text"
                       required
                       value={formData.address}
                       onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                       placeholder="123 Smith St or Lot 4 Industrial Estate"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Suburb / Town</label>
+                    <label htmlFor="checkout-field-7" className="block text-xs font-semibold text-stone-700 mb-1">Suburb / Town</label>
                     <input
+                    id="checkout-field-7"
                       type="text"
                       required
                       value={formData.suburb}
                       onChange={(e) => setFormData({ ...formData, suburb: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">State</label>
+                    <label htmlFor="checkout-field-8" className="block text-xs font-semibold text-stone-700 mb-1">State</label>
                     <select
+                    id="checkout-field-8"
                       value={formData.state}
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg bg-white focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:border-amber-500"
                     >
                       <option value="QLD">QLD (Queensland)</option>
                       <option value="NSW">NSW (New South Wales)</option>
@@ -254,24 +270,26 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">Postcode</label>
+                    <label htmlFor="checkout-field-9" className="block text-xs font-semibold text-stone-700 mb-1">Postcode</label>
                     <input
+                    id="checkout-field-9"
                       type="text"
                       required
                       value={formData.postcode}
                       onChange={(e) => setFormData({ ...formData, postcode: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div className="sm:col-span-3">
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
+                    <label htmlFor="checkout-field-10" className="block text-xs font-semibold text-stone-700 mb-1">
                       Delivery Notes / Site Instructions
                     </label>
                     <input
+                    id="checkout-field-10"
                       type="text"
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      className="w-full px-3 py-2 text-xs border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 text-base sm:text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-amber-500"
                       placeholder="e.g. Leave in ute bed or gate passcode"
                     />
                   </div>
